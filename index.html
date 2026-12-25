@@ -16,7 +16,7 @@ main{padding:20px 16px 96px;max-width:1180px}
 .top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
 h1{font-size:clamp(1.6rem,1.2rem + 1.9vw,2.3rem);line-height:1.15;letter-spacing:-.025em;max-width:24ch;text-wrap:balance}
 section{margin-bottom:32px}section>h2{font-size:1.125rem;margin-bottom:10px}
-.demo{background:var(--sunsoft);padding:8px 12px;border-radius:var(--r);margin-bottom:20px;font-size:.9375rem}
+.demo{max-width:860px;background:var(--sunsoft);padding:8px 12px;border-radius:var(--r);margin-bottom:20px;font-size:.9375rem}
 .rows{background:var(--sheet);border-radius:var(--r);overflow:hidden}
 .row{padding:16px;display:grid;gap:8px}.row+.row{border-top:1px solid var(--line)}
 .row h3{font-size:1.0625rem}.who p,.when,.help,.none{color:var(--soft);font-size:.9375rem}.when strong{color:var(--ink)}strong.bad,.bad{color:var(--bad)!important}
@@ -53,16 +53,47 @@ dialog h2{font-size:1.25rem}dialog h3{margin:20px 0 6px;font-size:1rem}dialog .b
 #toast{position:fixed;z-index:9;left:16px;right:16px;bottom:84px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:var(--r);border:1px solid #42506a}#toast[hidden]{display:none}
 #toast button{border:0;background:none;color:var(--sun);font-weight:700;min-height:32px;cursor:pointer}
 #paper{display:none}
+/* first screen: one question and four big answers */
+.hello{margin:8px 0 24px}.hello h1{max-width:16ch;font-size:clamp(2rem,1.5rem + 2.2vw,2.8rem)}
+.tasks{display:grid;gap:10px;margin-bottom:16px}
+.tasks button{width:100%;min-height:88px;display:grid;grid-template-columns:36px 1fr auto;gap:16px;align-items:center;text-align:left;padding:14px 18px;border:0;border-radius:10px;background:var(--sheet);cursor:pointer;transition:transform .15s}
+.tasks button:active{transform:scale(.98)}.tasks button:hover{background:#f7f9fb}
+.tasks svg,.back svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tasks svg{width:34px}
+.tasks b{display:block;font-size:1.25rem;letter-spacing:-.01em}.tasks small{font-size:1rem;color:var(--soft)}
+.tasks em{font-style:normal;font-weight:700;font-size:1.25rem;min-width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--sun)}
+.tasks .calm{background:none;box-shadow:inset 0 0 0 1px #c3cdd8;min-height:72px}.tasks .calm svg,.tasks .calm b{color:var(--soft)}
+.wideb{width:100%;min-height:56px;font-weight:700;font-size:1.0625rem;margin-bottom:24px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-8px 0 8px -6px;padding:0 10px 0 0;border:0;background:none;font-weight:700;cursor:pointer}.back svg{width:24px}
+/* opening: a ring of light, the bolt strikes, the sun ignites and opens onto the first screen */
+@property --hole{syntax:"<length>";inherits:false;initial-value:0px}
+#splash{position:fixed;inset:0;z-index:20;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;cursor:pointer}
+#splash svg{width:132px;overflow:visible}#splash p{font-size:2.6rem;font-weight:700;letter-spacing:-.04em;line-height:1}#splash span{display:inline-block}#splash span:last-child{color:var(--sun)}
+#splash .ring{fill:none;stroke:#ffd9a0;stroke-width:1;stroke-dasharray:1;transform:rotate(-90deg);transform-origin:29px 29px;animation:ring .6s cubic-bezier(.65,0,.35,1) both,out .4s .8s forwards}
+#splash .disc{fill:var(--sun);transform-origin:29px 29px;animation:ignite .7s .62s cubic-bezier(.22,1,.36,1) both}
+#splash .bolt{fill:var(--ink);transform-origin:29px 29px;animation:strike .26s .5s cubic-bezier(.5,0,.9,.4) both,boltcolor .5s .7s both}
+#splash .rays line{stroke:var(--sun);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 2;animation:ray .75s .72s cubic-bezier(.22,1,.36,1) both}
+#splash span{animation:letter .5s calc(.9s + var(--i)*.045s) cubic-bezier(.22,1,.36,1) both}
+#splash.go{pointer-events:none;-webkit-mask:radial-gradient(circle at 50% calc(50% - 41px),transparent var(--hole),#000 calc(var(--hole) + 1px));mask:radial-gradient(circle at 50% calc(50% - 41px),transparent var(--hole),#000 calc(var(--hole) + 1px));animation:open .65s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes out{to{opacity:0}}
+@keyframes ignite{0%{transform:scale(.2);opacity:0;fill:#fff}35%{transform:scale(1.12);opacity:1;fill:#fff4d6}100%{transform:none;opacity:1}}
+@keyframes strike{from{transform:translateY(-90px) scaleY(2.4);opacity:0}to{transform:none;opacity:1}}@keyframes boltcolor{from{fill:#fff}to{fill:var(--ink)}}
+@keyframes ray{0%{stroke-dashoffset:1;opacity:1}55%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+@keyframes letter{from{transform:translateY(18px);opacity:0;color:var(--sun)}to{transform:none;opacity:1}}
+@keyframes open{to{--hole:150vmax}}
+@media(prefers-reduced-motion:reduce){#splash *,#splash span{animation:none!important}#splash .ring,#splash .rays{display:none}#splash.go{mask:none;-webkit-mask:none;animation:out .2s forwards}.tasks button{transition:none}}
 @media(min-width:560px){.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}dialog{width:min(680px,94vw);height:auto;max-height:90dvh;margin:auto;border-radius:10px}dialog form{max-height:90dvh}}
 @media(min-width:900px){
-body{display:grid;grid-template-columns:232px 1fr}nav{position:sticky;top:0;height:100dvh;padding:24px 12px}nav .brand{display:block;font-size:1.375rem;font-weight:700;letter-spacing:-.03em;padding:0 12px 24px}nav ul{display:block}nav .wide{display:block}nav .narrow{display:none}
+body{display:grid;grid-template-columns:232px 1fr}nav{position:sticky;top:0;height:100dvh;padding:24px 12px}nav .brand{display:flex;align-items:center;gap:9px;font-size:1.375rem;font-weight:700;letter-spacing:-.03em;padding:0 12px 24px}nav .brand svg{width:30px;fill:var(--sun)}nav .brand path{fill:var(--ink)}nav .brand b{color:var(--sun);margin-left:-9px}nav ul{display:block}nav .wide{display:block}nav .narrow{display:none}
 nav button{text-align:left;min-height:44px;padding:0 12px;font-size:1rem;border-top:0;border-left:3px solid transparent}
-main{padding:36px 40px 64px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}#toast{left:auto;right:24px;bottom:24px;max-width:460px}
+main{padding:36px 40px 64px}.tasks{grid-template-columns:1fr 1fr;max-width:860px;gap:14px}.tasks button{min-height:116px}.wideb{width:auto;padding:0 28px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}#toast{left:auto;right:24px;bottom:24px;max-width:460px}
 }
 @media print{@page{margin:18mm}:root{background:#fff}body{display:block}body>*:not(#paper){display:none!important}#paper{display:block;font-size:11pt}#paper header{display:flex;justify-content:space-between;gap:24px;border-bottom:3px solid var(--sun);padding-bottom:16px;margin-bottom:24px}#paper h1{font-size:24pt}#paper h2{font-size:13pt}#paper table{margin:24px 0}#paper>p:last-child{margin-top:32px;color:#4d5b70}}
 </style></head><body>
-<nav aria-label="Secciones"><p class="brand">Sunpoint</p><ul>
-<li><button data-do="go" data-id="hoy">Hoy</button></li><li><button data-do="go" data-id="clientes">Clientes</button></li><li><button data-do="go" data-id="presupuestos"><span class="narrow">Presup.</span><span class="wide">Presupuestos</span></button></li><li><button data-do="go" data-id="pedidos">Pedidos</button></li>
+<div id="splash" aria-hidden="true"><svg viewBox="0 0 58 58"><g class="rays"><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(0 29 29)"/><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(30 29 29)"/><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(60 29 29)"/><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(90 29 29)"/><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(120 29 29)"/><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(150 29 29)"/><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(180 29 29)"/><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(210 29 29)"/><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(240 29 29)"/><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(270 29 29)"/><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(300 29 29)"/><line x1="29" y1="-6" x2="29" y2="-17" pathLength="1" transform="rotate(330 29 29)"/></g><circle class="ring" cx="29" cy="29" r="26.6" pathLength="1"/><circle class="disc" cx="29" cy="29" r="27"/><g class="bolt"><path d="M32 10 L18 32 H28 L25 48 L40 25 H30 Z"/></g></svg><p><span style="--i:0">s</span><span style="--i:1">u</span><span style="--i:2">n</span><span style="--i:3">p</span><span style="--i:4">o</span><span style="--i:5">i</span><span style="--i:6">n</span><span style="--i:7">t</span><span style="--i:8">.</span></p></div>
+<script>/* the opening plays once each time the app is opened, not on every reload */
+try{sessionStorage.opened?document.getElementById('splash').remove():(sessionStorage.opened=1,document.documentElement.classList.add('opening'))}catch{document.documentElement.classList.add('opening')}</script>
+<nav aria-label="Secciones"><p class="brand"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="27"/><path d="M32 10 L18 32 H28 L25 48 L40 25 H30 Z"/></svg>sunpoint<b>.</b></p><ul>
+<li><button data-do="go" data-id="hoy">Inicio</button></li><li><button data-do="go" data-id="clientes">Clientes</button></li><li><button data-do="go" data-id="presupuestos"><span class="narrow">Presup.</span><span class="wide">Presupuestos</span></button></li><li><button data-do="go" data-id="pedidos">Pedidos</button></li>
 <li class="narrow"><button data-do="go" data-id="mas">Más</button></li>
 <li class="wide"><button data-do="go" data-id="productos">Productos</button></li><li class="wide"><button data-do="go" data-id="averias">Averías</button></li><li class="wide"><button data-do="go" data-id="tickets">Tickets</button></li><li class="wide"><button data-do="go" data-id="ajustes">Ajustes</button></li></ul></nav>
 <main></main><dialog id="sheet"></dialog><div id="toast" role="status" hidden></div><article id="paper"></article>
@@ -413,18 +444,35 @@ main{padding:36px 40px 64px}.cols{display:grid;grid-template-columns:1fr 1fr;gap
   const search = (label) => `<label class="search"><span class="sr">${label}</span><input type="search" data-search placeholder="${label}" value="${esc(filter)}"></label>`
   const head = (title, action = '') => `<header class="top"><h1>${title}</h1><div class="acts">${action}</div></header>`
 
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
+  const ICON = {
+    phone: icon('<path d="M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.5 5.500l1.5-2 4.5 1.500v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.700a2 2 0 0 1 2-2.200Z"/>'),
+    price: icon('<path d="M6 3h9l4 4v14H6Z"/><path d="M15 3v4h4M15 11.500a3.2 3.2 0 1 0 0 5M8.5 13h4.500M8.5 15h4.5"/>'),
+    box: icon('<path d="M3.5 7.5 12 3l8.5 4.500v9L12 21l-8.5-4.500Z"/><path d="M3.5 7.5 12 12l8.5-4.500M12 12v9"/>'),
+    tool: icon('<path d="M14.5 6.500a4.5 4.5 0 0 1 5.8-1.300L17.5 8l.5 2.5 2.5.5 1-1a4.5 4.5 0 0 1-6.3 4L8 21.200a2.3 2.3 0 0 1-3.3-3.300L12 10.700a4.5 4.5 0 0 1 2.5-4.200Z"/>'),
+  }
+  const work = () => ({ calls: L.dueCalls(S.quotes, today()), drafts: S.quotes.filter((q) => q.status === 'draft'), alerts: L.orderAlerts(S.orders, today()), issues: S.issues.filter((i) => i.status !== 'done') })
+  const back = () => `<button type="button" class="back" data-do="go" data-id="hoy">${icon('<path d="M14.5 5 8 12l6.5 7"/>')}Inicio</button>`
+  /** One job at a time: only the list that was chosen on the first screen. */
+  const taskView = (title, rows, none, action = '') => `${back()}${head(title, rows.length ? '' : action)}${rows.length ? `<ul class="rows">${rows.join('')}</ul>` : empty(none)}`
+
   const views = {
     hoy() {
-      const t = today(), calls = L.dueCalls(S.quotes, t), alerts = L.orderAlerts(S.orders, t)
-      const drafts = S.quotes.filter((q) => q.status === 'draft'), open = S.issues.filter((i) => i.status !== 'done')
-      const parts = [calls.length && many(calls.length, 'llamada', 'llamadas'), drafts.length && many(drafts.length, 'precio por preparar', 'precios por preparar'), alerts.length && many(alerts.length, 'pedido que mirar', 'pedidos que mirar'), open.length && many(open.length, 'avería', 'averías')].filter(Boolean)
-      const text = parts.length ? `Hoy tienes ${new Intl.ListFormat('es').format(parts)}.` : 'Hoy está todo al día.'
-      return `${head(text, btn('note', 'Apuntar cliente', '', 'main'))}
-      <div class="cols"><div>${section('A quién llamar', calls.map(callRow), 'Nadie por ahora. Cuando envíes un precio, aquí te avisará a los 2, 5 y 10 días.')}
-      ${drafts.length ? section('Precios por preparar', drafts.map(draftRow)) : ''}</div>
-      <div>${section('Pedidos que mirar', alerts.map((a) => orderRow(a.order, a.kind)), 'Ningún pedido necesita nada hoy.')}
-      ${open.length ? section('Averías abiertas', open.map(issueRow)) : ''}</div></div>`
+      const w = work()
+      const task = (id, icon, title, n, some, none) => `<li><button type="button" data-do="go" data-id="${id}"${n ? '' : ' class="calm"'}>${ICON[icon]}<span><b>${title}</b><small>${n ? some : none}</small></span>${n ? `<em aria-hidden="true">${n}</em>` : ''}</button></li>`
+      return `<header class="hello"><h1>¿En qué quieres trabajar hoy?</h1></header>
+      <ul class="tasks">
+        ${task('llamar', 'phone', 'Llamar a clientes', w.calls.length, many(w.calls.length, 'cliente espera tu llamada', 'clientes esperan tu llamada'), 'Nadie por llamar')}
+        ${task('preparar', 'price', 'Preparar precios', w.drafts.length, many(w.drafts.length, 'cliente te ha pedido precio', 'clientes te han pedido precio'), 'Ningún precio pendiente')}
+        ${task('revisar', 'box', 'Mirar pedidos', w.alerts.length, many(w.alerts.length, 'pedido necesita algo', 'pedidos necesitan algo'), 'Todos los pedidos van bien')}
+        ${task('averias', 'tool', 'Averías', w.issues.length, many(w.issues.length, 'avería abierta', 'averías abiertas'), 'Ninguna avería abierta')}
+      </ul>
+      <button type="button" class="b sun wideb" data-do="note">Apuntar un cliente nuevo</button>
+      ${isWeb && missingPrices() ? `<p class="demo">Faltan los precios de instalador. ${btn('go', 'Cargarlos', 'ajustes', 'link')}</p>` : ''}${S.demo ? `<p class="demo">Modo de prueba: clientes inventados. ${btn('go', 'Usar datos reales', 'ajustes', 'link')}</p>` : ''}`
     },
+    llamar: () => taskView('Llamar a clientes', work().calls.map(callRow), 'No tienes que llamar a nadie. Cuando envíes un precio, te avisaré a los 2, 5 y 10 días.'),
+    preparar: () => taskView('Preparar precios', work().drafts.map(draftRow), 'No hay precios por preparar.', btn('note', 'Apuntar cliente', '', 'main')),
+    revisar: () => taskView('Mirar pedidos', work().alerts.map((x) => orderRow(x.order, x.kind)), 'Ningún pedido necesita nada ahora.', btn('go', 'Ver todos los pedidos', 'pedidos')),
     clientes() {
       const list = S.clients.filter((c) => hit(c.name, c.firm, c.phone, c.address))
       return `${head('Clientes', btn('note', 'Apuntar cliente', '', 'main'))}${search('Buscar por nombre, empresa o teléfono')}
@@ -450,7 +498,7 @@ main{padding:36px 40px 64px}.cols{display:grid;grid-template-columns:1fr 1fr;gap
       <p class="help">Escribe tu coste para que la app te diga cuánto ganas. Solo lo ves tú.</p>
       <div class="scroll"><table><thead><tr><th>Producto</th><th class="n">Instalador, sin IVA</th><th class="n">Público, con IVA</th><th class="n">Tu coste</th><th><span class="sr">Documentos</span></th></tr></thead><tbody>${list.map((p) => `<tr><th>${esc(p.name)}<small>${esc(p.vendor)}</small></th>${['inst', 'pub', 'cost'].map((k) => `<td class="n"><input inputmode="decimal" aria-label="${{ inst: 'Precio instalador', pub: 'Precio público', cost: 'Coste' }[k]} de ${esc(p.name)}" data-price="${k}" data-id="${esc(p.id)}" value="${esc(String((k === 'cost' ? S.costs[p.id] : S.prices[p.id]?.[k] ?? p[k]) ?? '').replace('.', ','))}"></td>`).join('')}<td>${p.docs.length ? btn('docs', 'Fichas', p.id) : ''}</td></tr>`).join('')}</tbody></table></div>`
     },
-    averias: () => `${head('Averías y garantías', btn('newIssue', 'Apuntar avería', '', 'main'))}${S.issues.length ? `<ul class="rows">${S.issues.map(issueRow).join('')}</ul>` : empty('No hay averías apuntadas.')}`,
+    averias: () => `${back()}${head('Averías y garantías', btn('newIssue', 'Apuntar avería', '', 'main'))}${S.issues.length ? `<ul class="rows">${S.issues.map(issueRow).join('')}</ul>` : empty('No hay averías apuntadas.')}`,
     tickets() {
       const sum = L.round(S.tickets.reduce((s, t) => s + t.amount, 0))
       return `${head('Tickets de viaje', btn('newTicket', 'Añadir ticket', '', 'main') + (S.tickets.length ? btn('ticketsCsv', 'Descargar para el gestor') : ''))}
@@ -464,11 +512,15 @@ main{padding:36px 40px 64px}.cols{display:grid;grid-template-columns:1fr 1fr;gap
       <section><h2>Tu empresa</h2><p class="help">Sale en los presupuestos: ${esc([S.company.name, S.company.nif, S.company.address].filter(Boolean).join(', '))}.</p>${btn('company', 'Cambiar datos')}</section>`,
     mas: () => `${head('Más')}<ul class="menu">${[['productos', 'Productos y precios'], ['averias', 'Averías y garantías'], ['tickets', 'Tickets de viaje'], ['ajustes', 'Ajustes y copia']].map(([v, t]) => `<li>${btn('go', t, v)}</li>`).join('')}</ul>`,
   }
+  const show = (id) => { view = id; filter = ''; draw(); scrollTo(0, 0) }
+  // the phone's back button goes to the previous screen instead of leaving the app
+  addEventListener('popstate', (e) => { if (sheet.open) closeSheet(); if (S) show(views[e.state?.view] ? e.state.view : 'hoy') })
+  const inHome = ['llamar', 'preparar', 'revisar']
   const inMore = ['productos', 'averias', 'tickets', 'ajustes', 'mas']
   function draw() {
-    $('main').innerHTML = (S.demo && view !== 'ajustes' ? `<p class="demo">Modo de prueba: clientes inventados. ${btn('go', 'Usar datos reales', 'ajustes', 'link')}</p>` : '') + (isWeb && missingPrices() && view !== 'ajustes' ? `<p class="demo">Faltan los precios de instalador. ${btn('go', 'Cargarlos', 'ajustes', 'link')}</p>` : '') + views[view]()
+    $('main').innerHTML = views[view]()
     for (const b of document.querySelectorAll('nav [data-id]')) {
-      const on = b.dataset.id === view || (b.dataset.id === 'mas' && inMore.includes(view))
+      const on = b.dataset.id === view || (b.dataset.id === 'mas' && inMore.includes(view)) || (b.dataset.id === 'hoy' && inHome.includes(view))
       on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')
     }
   }
@@ -549,7 +601,7 @@ main{padding:36px 40px 64px}.cols{display:grid;grid-template-columns:1fr 1fr;gap
     if (!q.lines.length) { toast('Añade los productos antes de marcarlo como vendido.'); return editQuote(q) }
     openSheet('Vendido', `<p class="help">Se crea un pedido por cada fabricante.</p>${area('address', 'Dirección de entrega', client(q.clientId).address, 'rows="2"')}`, (f) => {
       change('Pedido creado', (s) => { put(s.quotes, L.logCall(q, 'won', today())); for (const o of L.ordersFrom(q, P, today())) s.orders.unshift({ ...o, id: uid(), num: L.nextNum('PED', s.orders, today()), address: f.address, serials: '' }) })
-      view = 'pedidos'; draw()
+      act.go('pedidos')
     }, 'Crear pedido')
   }
   function editOrder(o, status = o.status) {
@@ -608,7 +660,7 @@ main{padding:36px 40px 64px}.cols{display:grid;grid-template-columns:1fr 1fr;gap
   const quoteOf = (id) => S.quotes.find((q) => q.id === id), orderOf = (id) => S.orders.find((o) => o.id === id)
   const act = {
     close: closeSheet,
-    go(id) { view = id; filter = ''; draw(); scrollTo(0, 0) },
+    go(id) { if (id !== view) history.pushState({ view: id }, ''); show(id) },
     note() {
       openSheet('Apuntar cliente', `${area('msg', 'Pega su WhatsApp o escribe qué quiere', '', 'rows="4" required placeholder="Hola, necesito 4 Hi-5 y un SNA 6K"')}<div id="read" class="found" aria-live="polite"></div>
         <div class="two">${field('name', 'Nombre', '', 'required')}${field('phone', 'Teléfono', '', 'type="tel"')}</div>${field('firm', 'Empresa, si tiene')}
@@ -743,6 +795,14 @@ main{padding:36px 40px 64px}.cols{display:grid;grid-template-columns:1fr 1fr;gap
     try { db = await openDb(); S = await kv('readonly', (s) => s.get('state')) } catch { /* private window: works, but save() warns */ }
     S ??= demoState(today())
     navigator.storage?.persist?.()
+    if (views[history.state?.view]) view = history.state.view
+    const splash = $('#splash')
+    if (splash) {
+      const open = () => { splash.classList.add('go'); setTimeout(() => { splash.remove(); document.documentElement.classList.remove('opening') }, 700) }
+      const wait = setTimeout(open, matchMedia('(prefers-reduced-motion: reduce)').matches ? 500 : 1850)
+      splash.addEventListener('pointerdown', () => { clearTimeout(wait); open() }, { once: true })
+      addEventListener('keydown', () => { clearTimeout(wait); open() }, { once: true })
+    }
     draw()
   })()
 })()
